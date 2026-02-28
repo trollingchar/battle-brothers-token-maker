@@ -1,0 +1,9 @@
+[package]
+name = "rust-01-images"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+imageproc = "0.25.0"
+#xmlparser = "0.13.6"
+roxmltree = "0.20.0"
