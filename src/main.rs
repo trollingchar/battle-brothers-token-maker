@@ -1,6 +1,6 @@
 use crate::beasts::{alp, direwolf, direwolf_frenzied, ghoul_1, ghoul_2, ghoul_3, ghoul_4, hexe, hyena, hyena_frenzied, ifrit_1, ifrit_2, ifrit_3, ijirok, kraken, kraken_tentacle_1, kraken_tentacle_2, lindwurm, lindwurm_tail, schrat, schrat_mini, snake, spider, unhold, unhold_armored, unhold_bog, unhold_frost, unhold_frost_armored};
 use crate::greenskins::{goblin_ambusher_1, goblin_ambusher_2, goblin_ambusher_champion, goblin_overseer, goblin_shaman, goblin_skirmisher_1, goblin_skirmisher_2, goblin_skirmisher_champion, goblin_wolf, goblin_wolfrider, orc_berserk, orc_warlord, orc_warlord_champion, orc_warrior_1, orc_warrior_2, orc_warrior_champion, orc_young_1, orc_young_2};
-use crate::humans::{arbalester, assassin, bannerman, barbarian_beastmaster, barbarian_chosen, barbarian_chosen_champion, barbarian_drummer, barbarian_king, barbarian_king_champion, barbarian_madman, barbarian_reaver, barbarian_thrall, billman, blade_dancer, blade_dancer_champion, bounty_hunter, bounty_hunter_marksman, brigand_leader, brigand_leader_champion, brigand_marksman_1, brigand_marksman_2, brigand_poacher, brigand_raider_1, brigand_raider_2, brigand_thug, brigand_wolf, caravan_guard, caravan_hand, citizen, conscript, conscript_pike, cultist, desert_stalker, desert_stalker_champion, engineer, envoy, firstborn, footman, gladiator, gladiator_champion, gunner, hedge_knight, hedge_knight_champion, indebted, knight, knight_champion, master_archer, master_archer_champion, mercenary_1, mercenary_2, mercenary_marksman, militia, militia_captain, militia_marksman, militia_veteran, nomad_archer, nomad_cutthroat, nomad_executioner, nomad_executioner_champion, nomad_leader, nomad_leader_champion, nomad_outlaw, nomad_slinger, oathbringer, oathbringer_champion, officer, officer_champion, peasant, sergeant, swordmaster, swordmaster_champion, zweihander};
+use crate::humans::{arbalester, assassin, bannerman, barbarian_beastmaster, barbarian_chosen, barbarian_chosen_champion, barbarian_drummer, barbarian_king, barbarian_king_champion, barbarian_madman, barbarian_reaver, barbarian_thrall, billman, blade_dancer, blade_dancer_champion, bounty_hunter, bounty_hunter_marksman, brigand_leader, brigand_leader_champion, brigand_marauder, brigand_marksman_1, brigand_marksman_2, brigand_poacher, brigand_raider_1, brigand_raider_2, brigand_thug, brigand_wolf, caravan_guard, caravan_hand, citizen, conscript, conscript_pike, cultist, desert_stalker, desert_stalker_champion, engineer, envoy, firstborn, footman, gladiator, gladiator_champion, gunner, hedge_knight, hedge_knight_champion, indebted, knight, knight_champion, man_at_arms, master_archer, master_archer_champion, mercenary_1, mercenary_2, mercenary_marksman, militia, militia_captain, militia_marksman, militia_veteran, nomad_archer, nomad_cutthroat, nomad_executioner, nomad_executioner_champion, nomad_leader, nomad_leader_champion, nomad_outlaw, nomad_slinger, oathbringer, oathbringer_champion, officer, officer_champion, peasant, sergeant, swordmaster, swordmaster_champion, zweihander};
 use crate::undead::{diviner, emperor, fault_finder, flesh_golem, flesh_golem_big, flying_skull, ghost, ghost_boss, ghost_lorekeeper, lorekeeper, necromancer, necromancer_champion, savant_1, savant_2, skeleton_1, skeleton_2, skeleton_2_pike, skeleton_3, skeleton_3_pike, skeleton_champion, skeleton_priest, zombie, zombie_armored, zombie_armored_shield, zombie_boss, zombie_knight, zombie_knight_champion, zombie_nomad, zombie_nomad_elite, zombie_player};
 use imageproc::image::imageops::{flip_horizontal_in_place, overlay, resize, FilterType};
 use imageproc::image::{GenericImage, GenericImageView, Rgba, RgbaImage};
@@ -34,7 +34,7 @@ fn inspect<T: Debug>(t: T) -> T { println!("{:?}", t); t }
 
 
 fn parse_xml(all: &mut HashMap<String, HashMap<String, HashMap<String, String>>>, folder_name: &str) {
-    let path = Path::new("/home/trollingchar/misc/bbmodkit/data2/brushes/").join(folder_name).join("metadata.xml");
+    let path = Path::new("/home/trollingchar/misc/bbmodkit/data3/brushes/").join(folder_name).join("metadata.xml");
     let text = read_to_string(path).unwrap();
     let doc = Document::parse(text.as_str()).unwrap();
 
@@ -73,7 +73,7 @@ fn print_sprite_offset(image: &mut RgbaImage, all: &HashMap<String, HashMap<Stri
 
 fn print_sprite_actual(image: &mut RgbaImage, all: &HashMap<String, HashMap<String, HashMap<String, String>>>, a: &str, b: &str, x: i64, y: i64, effect: Option<Effect>) {
     let sprite = all.get(a).unwrap().get(b).unwrap();
-    let path = Path::new("/home/trollingchar/misc/bbmodkit/data2/brushes/").join(a).join(sprite.get("img").unwrap());
+    let path = Path::new("/home/trollingchar/misc/bbmodkit/data3/brushes/").join(a).join(sprite.get("img").unwrap());
     let mut imag2 = load_image_or_panic(path);
     match effect {
         Some(Undead) => {
@@ -183,7 +183,7 @@ fn main() {
     parse_xml(&mut all, "entity_5"           );
     parse_xml(&mut all, "entity_6"           );
     parse_xml(&mut all, "entity_7"           );
-    parse_xml(&mut all, "entity_8"           );
+    // parse_xml(&mut all, "entity_8"           );
     parse_xml(&mut all, "entity_icons"       );
     parse_xml(&mut all, "object_0"           );
     parse_xml(&mut all, "object_1"           );
@@ -293,6 +293,7 @@ fn main() {
     brigand_poacher(&mut all);
     brigand_marksman_1(&mut all);
     brigand_marksman_2(&mut all);
+    brigand_marauder(&mut all);
     brigand_leader(&mut all);
     brigand_leader_champion(&mut all);
     // barbarians
@@ -333,6 +334,7 @@ fn main() {
     billman(&mut all);
     arbalester(&mut all);
     bannerman(&mut all);
+    man_at_arms(&mut all);
     sergeant(&mut all);
     zweihander(&mut all);
     knight(&mut all);

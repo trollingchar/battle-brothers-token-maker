@@ -118,6 +118,20 @@ pub fn brigand_marksman_2(all: &HashMap<String, HashMap<String, HashMap<String, 
     image.save("5/brigand-marksman-2.png").unwrap();
 }
 
+pub fn brigand_marauder(all: &HashMap<String, HashMap<String, HashMap<String, String>>>) {
+    let mut image = RgbaImage::new(150, 200);
+    print_sprite(&mut image, &all, "entity_0", "bust_base_bandits");
+    flip_horizontal_in_place(&mut image);
+    print_sprite(&mut image, &all, "entity_0", "bust_naked_body_00");
+    print_sprite(&mut image, &all, "entity_0", "bust_body_117");
+    print_sprite(&mut image, &all, "entity_0", "bust_head_01");
+    print_sprite(&mut image, &all, "entity_0", "upgrade_28_back");
+    print_sprite(&mut image, &all, "entity_0", "bust_helmet_250");
+    print_sprite(&mut image, &all, "entity_icons", "icon_sword_exe_01");
+    flip_horizontal_in_place(&mut image);
+    image.save("5/brigand-marauder.png").unwrap();
+}
+
 pub fn brigand_leader(all: &HashMap<String, HashMap<String, HashMap<String, String>>>) {
     let mut image = RgbaImage::new(150, 200);
     print_sprite(&mut image, &all, "entity_0", "bust_base_bandits");
@@ -679,6 +693,21 @@ pub fn bannerman(all: &HashMap<String, HashMap<String, HashMap<String, String>>>
     image.save("5/bannerman.png").unwrap();
 }
 
+pub fn man_at_arms(all: &HashMap<String, HashMap<String, HashMap<String, String>>>) {
+    let mut image = RgbaImage::new(150, 200);
+    print_sprite(&mut image, &all, "entity_0", "bust_base_military");
+    flip_horizontal_in_place(&mut image);
+    print_sprite(&mut image, &all, "entity_0", "bust_naked_body_00");
+    print_sprite(&mut image, &all, "entity_0", "bust_body_35");
+    print_sprite(&mut image, &all, "entity_3", "surcoat_01");
+    print_sprite(&mut image, &all, "entity_0", "upgrade_10_back");
+    print_sprite(&mut image, &all, "entity_0", "bust_head_01");
+    print_sprite(&mut image, &all, "entity_0", "faction_helmet_3_01");
+    print_sprite(&mut image, &all, "entity_icons", "icon_pollaxe_01");
+    flip_horizontal_in_place(&mut image);
+    image.save("5/man-at-arms.png").unwrap();
+}
+
 pub fn sergeant(all: &HashMap<String, HashMap<String, HashMap<String, String>>>) {
     let mut image = RgbaImage::new(150, 200);
     print_sprite(&mut image, &all, "entity_0", "bust_base_military");
@@ -717,9 +746,7 @@ pub fn knight(all: &HashMap<String, HashMap<String, HashMap<String, String>>>) {
     print_sprite(&mut image, &all, "entity_0", "bust_naked_body_00");
     print_sprite(&mut image, &all, "entity_0", "bust_body_38");
     print_sprite(&mut image, &all, "entity_3", "surcoat_01");
-    // print_sprite(&mut image, &all, "entity_0", "bust_head_01");
     print_sprite(&mut image, &all, "entity_3", "faction_helmet_01");
-    // print_sprite(&mut image, &all, "entity_0", "beard_black_10");
     print_sprite(&mut image, &all, "entity_icons", "faction_shield_heater_01_02");
     print_sprite(&mut image, &all, "entity_icons", "icon_sword_03");
     flip_horizontal_in_place(&mut image);
@@ -733,9 +760,8 @@ pub fn knight_champion(all: &HashMap<String, HashMap<String, HashMap<String, Str
     print_sprite(&mut image, &all, "entity_0", "bust_naked_body_00");
     print_sprite(&mut image, &all, "entity_0", "bust_body_44");
     print_sprite(&mut image, &all, "entity_3", "surcoat_01");
-    // print_sprite(&mut image, &all, "entity_0", "bust_head_01");
+    print_sprite(&mut image, &all, "entity_0", "upgrade_10_back");
     print_sprite(&mut image, &all, "entity_3", "faction_helmet_01");
-    // print_sprite(&mut image, &all, "entity_0", "beard_black_10");
     flip_horizontal_in_place(&mut image);
     print_sprite(&mut image, &all, "entity_0", "bust_miniboss");
     flip_horizontal_in_place(&mut image);

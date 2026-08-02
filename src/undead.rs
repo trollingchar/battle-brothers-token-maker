@@ -408,10 +408,10 @@ pub fn flying_skull(all: &HashMap<String, HashMap<String, HashMap<String, String
 pub fn flesh_golem(all: &HashMap<String, HashMap<String, HashMap<String, String>>>) {
     let mut image = RgbaImage::new(150, 200);
     print_sprite(&mut image, &all, "entity_0", "bust_base_undead");
-    print_sprite(&mut image, &all, "entity_8", "bust_flesh_golem_body_01");
-    print_sprite(&mut image, &all, "entity_8", "bust_flesh_golem_armor_01");
-    print_sprite(&mut image, &all, "entity_8", "bust_flesh_golem_head_02");
-    print_sprite(&mut image, &all, "entity_8", "bust_flesh_golem_helmet_01");
+    print_sprite(&mut image, &all, "entity_7", "bust_flesh_golem_body_01");
+    print_sprite(&mut image, &all, "entity_7", "bust_flesh_golem_armor_01");
+    print_sprite(&mut image, &all, "entity_7", "bust_flesh_golem_head_02");
+    print_sprite(&mut image, &all, "entity_7", "bust_flesh_golem_helmet_01");
     flip_horizontal_in_place(&mut image);
     print_sprite(&mut image, &all, "entity_icons", "icon_dual_mace_hammer_01");
     flip_horizontal_in_place(&mut image);
@@ -421,10 +421,10 @@ pub fn flesh_golem(all: &HashMap<String, HashMap<String, HashMap<String, String>
 pub fn flesh_golem_big(all: &HashMap<String, HashMap<String, HashMap<String, String>>>) {
     let mut image = RgbaImage::new(150, 200);
     print_sprite(&mut image, &all, "entity_0", "bust_base_undead");
-    print_sprite(&mut image, &all, "entity_8", "bust_greater_flesh_golem_body_03");
-    print_sprite(&mut image, &all, "entity_8", "bust_greater_flesh_golem_armor_03");
-    print_sprite(&mut image, &all, "entity_8", "bust_greater_flesh_golem_head_03");
-    print_sprite(&mut image, &all, "entity_8", "bust_greater_flesh_golem_helmet_03");
+    print_sprite(&mut image, &all, "entity_7", "bust_greater_flesh_golem_body_03");
+    print_sprite(&mut image, &all, "entity_7", "bust_greater_flesh_golem_armor_03");
+    print_sprite(&mut image, &all, "entity_7", "bust_greater_flesh_golem_head_03");
+    print_sprite(&mut image, &all, "entity_7", "bust_greater_flesh_golem_helmet_03");
     image.save("4/flesh-golem-big.png").unwrap();
 }
 
@@ -433,9 +433,9 @@ pub fn fault_finder(all: &HashMap<String, HashMap<String, HashMap<String, String
     print_sprite(&mut image, &all, "entity_0", "bust_base_undead");
     flip_horizontal_in_place(&mut image);
     print_sprite(&mut image, &all, "entity_0", "bust_naked_body_00");
-    print_sprite(&mut image, &all, "entity_8", "bust_body_115");
+    print_sprite(&mut image, &all, "entity_7", "bust_body_115");
     print_sprite(&mut image, &all, "entity_1", "bust_head_necro_01");
-    print_sprite(&mut image, &all, "entity_8", "bust_helmet_245");
+    print_sprite(&mut image, &all, "entity_7", "bust_helmet_245");
     print_sprite(&mut image, &all, "entity_icons", "icon_cleaver_02");
     flip_horizontal_in_place(&mut image);
     image.save("4/fault-finder.png").unwrap();
@@ -446,9 +446,9 @@ pub fn diviner(all: &HashMap<String, HashMap<String, HashMap<String, String>>>) 
     print_sprite(&mut image, &all, "entity_0", "bust_base_undead");
     flip_horizontal_in_place(&mut image);
     print_sprite(&mut image, &all, "entity_0", "bust_naked_body_00");
-    print_sprite(&mut image, &all, "entity_8", "bust_body_114");
+    print_sprite(&mut image, &all, "entity_7", "bust_body_114");
     print_sprite(&mut image, &all, "entity_1", "bust_head_necro_01");
-    print_sprite(&mut image, &all, "entity_8", "bust_helmet_243");
+    print_sprite(&mut image, &all, "entity_7", "bust_helmet_243");
     print_sprite(&mut image, &all, "entity_icons", "icon_miasma_flail_01");
     flip_horizontal_in_place(&mut image);
     image.save("4/diviner.png").unwrap();
